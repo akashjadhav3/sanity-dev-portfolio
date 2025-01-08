@@ -46,7 +46,7 @@ export const project = defineType({
       title: 'Project Content',
       type: 'array',
       of: [{type: 'block'}, {type: 'image'}],
-      validation: (rule) => rule.required(),
+      // validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'stack',
