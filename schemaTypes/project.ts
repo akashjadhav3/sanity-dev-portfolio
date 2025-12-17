@@ -80,9 +80,6 @@ export const project = defineType({
       title: 'Tech Stack',
       type: 'array',
       of: [{ type: 'string' }],
-      options: {
-        layout: 'tags',
-      },
     }),
   ],
 })
