@@ -1,4 +1,4 @@
-import {defineField, defineType} from 'sanity'
+import { defineField, defineType } from 'sanity'
 
 export const project = defineType({
   name: 'project',
@@ -12,6 +12,21 @@ export const project = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: 'isFeatured',
+      title: 'Is Featured Object',
+      type: 'boolean',
+      initialValue: false,
+    }),
+    defineField({
+      name: 'logo',
+      title: 'Project Logo',
+      type: 'image',
+      hidden: ({ document }) => !document?.isFeatured,
+      options: {
+        hotspot: true,
+      },
+    }),
+    defineField({
       name: 'company',
       title: 'Company',
       type: 'string',
@@ -22,6 +37,18 @@ export const project = defineType({
       title: 'Slug - Ending of url to see the project work',
       type: 'string',
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'repoUrl',
+      title: 'Repository URL',
+      type: 'url',
+      hidden: ({ document }) => !document?.isFeatured,
+    }),
+    defineField({
+      name: 'demoUrl',
+      title: 'Demo URL',
+      type: 'url',
+      hidden: ({ document }) => !document?.isFeatured,
     }),
     defineField({
       name: 'image',
@@ -45,14 +72,14 @@ export const project = defineType({
       name: 'content',
       title: 'Project Content',
       type: 'array',
-      of: [{type: 'block'}, {type: 'image'}],
+      of: [{ type: 'block' }, { type: 'image' }],
       // validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'stack',
       title: 'Tech Stack',
       type: 'array',
-      of: [{type: 'string'}],
+      of: [{ type: 'string' }],
       options: {
         layout: 'tags',
       },

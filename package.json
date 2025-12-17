@@ -15,7 +15,10 @@
     "sanity"
   ],
   "dependencies": {
+    "@fortawesome/fontawesome-free": "^7.0.1",
+    "@popperjs/core": "^2.11.8",
     "@sanity/vision": "^3.67.1",
+    "bootstrap": "^5.3.8",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "sanity": "^3.67.1",
