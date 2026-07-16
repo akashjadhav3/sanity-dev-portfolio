@@ -20,9 +20,23 @@ export const blog = {
             validation: (Rule: any) => Rule.required(),
         },
         {
+            name: 'contentFormat',
+            title: 'Content Format',
+            type: 'string',
+            options: {
+                list: [
+                    { title: 'Block Content (Rich Text)', value: 'block' },
+                    { title: 'Markdown', value: 'markdown' },
+                ],
+                layout: 'radio',
+            },
+            initialValue: 'block',
+        },
+        {
             name: 'content',
-            title: 'Content',
+            title: 'Content (Block)',
             type: 'array',
+            hidden: ({ document }: any) => document?.contentFormat === 'markdown',
             of: [
                 {
                     type: 'block',
@@ -83,7 +97,17 @@ export const blog = {
                         withFilename: true,
                     },
                 },
+                {
+                    type: 'table',
+                    title: 'Table',
+                },
             ],
+        },
+        {
+            name: 'markdownContent',
+            title: 'Markdown Content',
+            type: 'markdown',
+            hidden: ({ document }: any) => document?.contentFormat !== 'markdown',
         },
         {
             name: 'tags',
