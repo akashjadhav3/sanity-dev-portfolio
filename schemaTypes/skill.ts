@@ -22,10 +22,22 @@ export const skills = defineType({
             defineField({
               name: 'iconClass',
               title: 'Icon Class Name',
+              description: 'Devicon class, e.g. "devicon-python-plain colored". Leave empty to show a text pill.',
               type: 'string',
-              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: 'category',
+              title: 'Category',
+              type: 'string',
+              options: {
+                list: ['Frontend', 'Backend', 'Database & Cloud', 'AI & Automation', 'Tools'],
+                layout: 'radio',
+              },
             }),
           ],
+          preview: {
+            select: {title: 'name', subtitle: 'category'},
+          },
         },
       ],
     }),

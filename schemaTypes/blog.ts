@@ -1,3 +1,5 @@
+import { TagsInput } from './components/TagsInput'
+
 export const blog = {
     name: 'blog',
     title: 'Blog',
@@ -114,6 +116,7 @@ export const blog = {
             title: 'Tags',
             type: 'array',
             of: [{ type: 'string' }],
+            components: { input: TagsInput },
         },
         {
             name: 'status',
@@ -145,6 +148,6 @@ export const blog = {
             title: 'Excerpt',
             type: 'text',
             rows: 3,
-        }
+        },
     ],
 }
